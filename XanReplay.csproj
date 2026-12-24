@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <AssemblyName>XanReplay</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget><ApplicationIcon>XanReplay.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup><Resource Include="XanReplay.ico"/><Resource Include="XanReplay.png"/>
+    <None Update="tools\**" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

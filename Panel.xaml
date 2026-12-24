@@ -1,0 +1,147 @@
+<Window x:Class="Replay.Panel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Xan Replay" Icon="XanReplay.ico" Width="400" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Background="#0B0B10" Foreground="#F6F3E6" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#FFD600"/>
+        <SolidColorBrush x:Key="Card" Color="#16161D"/>
+        <SolidColorBrush x:Key="Field" Color="#20202A"/>
+        <SolidColorBrush x:Key="Line" Color="#3A3A46"/>
+        <SolidColorBrush x:Key="Muted" Color="#B5B2A4"/>
+
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#F6F3E6"/>
+            <Setter Property="Background" Value="{StaticResource Field}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#FFFFFF"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".75"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".4"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource Accent}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
+            <Setter Property="Foreground" Value="#0B0B10"/>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#F6F3E6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="Row" Background="Transparent" Padding="8,5" CornerRadius="4"><ContentPresenter/></Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="{StaticResource Accent}"/></Trigger>
+                            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="{StaticResource Accent}"/><Setter Property="Foreground" Value="#0B0B10"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Foreground" Value="#F6F3E6"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="MaxDropDownHeight" Value="280"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <Border x:Name="Box" IsHitTestVisible="False" Background="{StaticResource Field}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6">
+                                <DockPanel Margin="8,0">
+                                    <Path DockPanel.Dock="Right" Data="M0,0 L4,4 L8,0" Stroke="{StaticResource Accent}" StrokeThickness="1.6" VerticalAlignment="Center" Margin="6,1,0,0"/>
+                                    <ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+                                </DockPanel>
+                            </Border>
+                            <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False" IsOpen="{TemplateBinding IsDropDownOpen}">
+                                <Border Background="{StaticResource Field}" BorderBrush="{StaticResource Accent}" BorderThickness="1" CornerRadius="6" Padding="3" Margin="0,3,0,0" MinWidth="{TemplateBinding ActualWidth}" MaxWidth="348" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <ScrollViewer><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Cap" TargetType="TextBlock">
+            <Setter Property="Margin" Value="1,0,0,4"/>
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="16,12,16,14">
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Open clips" Click="Folder" ToolTip="Open the folder with your saved clips"/>
+            <Image Source="XanReplay.png" Width="30" Height="30" Margin="0,0,9,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <TextBlock FontSize="19" FontWeight="Bold" VerticalAlignment="Center">Xan <Run Foreground="{StaticResource Accent}">Replay</Run></TextBlock>
+        </DockPanel>
+
+        <Border Background="{StaticResource Card}" CornerRadius="8" Padding="12,9" Margin="0,11,0,11">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock Name="Duration" DockPanel.Dock="Right" FontSize="17" FontWeight="SemiBold" Text="00:00"/>
+                    <TextBlock Name="State" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource Accent}" VerticalAlignment="Center" Text="○  Capture off"/>
+                </DockPanel>
+                <ProgressBar Name="Meter" Height="4" Margin="0,7,0,7" Maximum="60" Background="#34343F" Foreground="{StaticResource Accent}" BorderThickness="0"/>
+                <TextBlock Name="Info" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Text="Video only  •  Up to 2 minutes in memory"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Name="Options">
+            <StackPanel.Style>
+                <Style TargetType="StackPanel"><Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger></Style.Triggers></Style>
+            </StackPanel.Style>
+            <TextBlock Style="{StaticResource Cap}" Text="Record this screen or window"/>
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Margin="6,0,0,0" Click="Refresh" Content="Refresh" ToolTip="Look for newly opened windows"/>
+                <ComboBox Name="Target" DisplayMemberPath="Label" AutomationProperties.Name="Screen or window"/>
+            </DockPanel>
+            <Grid Margin="0,9,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Style="{StaticResource Cap}" Text="Size"/><ComboBox Name="SizeChoice" AutomationProperties.Name="Size"/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource Cap}" Text="Frame rate"/><ComboBox Name="Rate" AutomationProperties.Name="Frame rate"/></StackPanel>
+                <StackPanel Grid.Column="4"><TextBlock Style="{StaticResource Cap}" Text="Quality"/><ComboBox Name="Bitrate" AutomationProperties.Name="Quality" ToolTip="Higher looks better but makes bigger files"/></StackPanel>
+                <StackPanel Grid.Column="6"><TextBlock Style="{StaticResource Cap}" Text="Encoder"/><ComboBox Name="Codec" AutomationProperties.Name="Encoder" ToolTip="Auto picks the best one that works on this PC."/></StackPanel>
+            </Grid>
+            <Grid Margin="0,9,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Style="{StaticResource Cap}" Text="Clip length"/><ComboBox Name="LengthChoice" AutomationProperties.Name="Clip length"/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource Cap}" Text="Save shortcut (click to change)"/><Button Name="KeyButton" Click="ChangeKey" Content="Ctrl + Shift + F8"/></StackPanel>
+            </Grid>
+            <CheckBox Name="Chime" IsChecked="True" Margin="1,10,0,0" Foreground="#F6F3E6" Content="Play a sound when a clip is saved"/>
+        </StackPanel>
+
+        <Grid Margin="0,13,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Button Name="Toggle" Height="36" Style="{StaticResource Primary}" Click="StartStop" Content="Start buffering"/>
+            <Button Name="Save" Grid.Column="2" Height="36" Click="SaveReplay" IsEnabled="False" Content="Save clip"/>
+        </Grid>
+        <TextBlock Name="Notice" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="1,10,0,0" FontSize="12" Text="Minimize to tray while buffering. Closing clears unsaved footage."/>
+    </StackPanel>
+</Window>
